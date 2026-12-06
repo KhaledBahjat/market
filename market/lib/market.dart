@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:market/core/routing/router_generator.dart';
 import 'package:market/core/theme/app_colors.dart';
 import 'package:market/features/auth/logic/auth_cubit/auth_cubit.dart';
+import 'package:market/features/favorite/logic/cubit/favorite_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Market extends StatelessWidget {
@@ -22,6 +23,9 @@ class Market extends StatelessWidget {
         providers: [
           BlocProvider.value(
             value: authCubit,
+          ),
+          BlocProvider(
+            create: (_) => FavoriteCubit()..getFavorites(),
           ),
         ],
         child: MaterialApp.router(
