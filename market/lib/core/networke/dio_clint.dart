@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:market/core/constant.dart';
 import 'package:market/core/error/dio_exception_handler.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
@@ -11,8 +10,8 @@ class DioClient {
       BaseOptions(
         baseUrl: 'https://aqqrybhyrojcmevysyqf.supabase.co/rest/v1',
         headers: {
-          'apikey': Secret.anonKey,
-          'Authorization': 'Bearer ${Secret.anonKey}',
+          'apikey': 'sb_publishable_xNayU9echW9MG3FnTndi5A_UXwegr6M',
+          'Authorization': 'Bearer sb_publishable_xNayU9echW9MG3FnTndi5A_UXwegr6M',
           'Content-Type': 'application/json',
         },
       ),

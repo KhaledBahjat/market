@@ -1,10 +1,9 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:market/core/constant.dart';
 import 'package:market/core/helper/spacing.dart';
 import 'package:market/core/networke/cache/shared_prefs.dart';
 import 'package:market/core/proudct_model/proudct_model.dart';
@@ -588,7 +587,7 @@ class _ProudctDetilsState extends State<ProudctDetils> {
                         data: {
                           'user_name':
                               SharedPrefs.getString(
-                                    AppKeys.userName,
+                                    'userName',
                                   ) ??
                                   'User',
                           'for_user': cubit.usrId,

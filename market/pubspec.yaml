@@ -46,6 +46,9 @@ dependencies:
   skeletonizer: ^2.1.3
   supabase_flutter: ^2.17.2
 
+  material_ui: any
+  bloc: any
+  meta: any
 dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:

@@ -1,10 +1,9 @@
 import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:market/core/networke/cache/shared_prefs.dart';
-import 'package:market/core/constant.dart';
 import 'package:market/features/auth/logic/models/user_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -148,9 +147,9 @@ class AuthCubit extends Cubit<AuthState> {
       await clint.auth.signOut();
 
       // Clear cached user data
-      await SharedPrefs.remove(AppKeys.userId);
-      await SharedPrefs.remove(AppKeys.userName);
-      await SharedPrefs.remove(AppKeys.userEmail);
+      await SharedPrefs.remove('userId');
+      await SharedPrefs.remove('userName');
+      await SharedPrefs.remove('userEmail');
 
       log('Sign out successful');
       log('Cached user data removed');
@@ -443,17 +442,17 @@ class AuthCubit extends Cubit<AuthState> {
 
       // Save user data in cache
       await SharedPrefs.setString(
-        AppKeys.userId,
+        'userId',
         userModel.id,
       );
 
       await SharedPrefs.setString(
-        AppKeys.userName,
+        'userName',
         userModel.name,
       );
 
       await SharedPrefs.setString(
-        AppKeys.userEmail,
+        'userEmail',
         userModel.email,
       );
 
@@ -479,9 +478,9 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   UserModel? getCachedUser() {
-    final id = SharedPrefs.getString(AppKeys.userId);
-    final name = SharedPrefs.getString(AppKeys.userName);
-    final email = SharedPrefs.getString(AppKeys.userEmail);
+    final id = SharedPrefs.getString('userId');
+    final name = SharedPrefs.getString('userName');
+    final email = SharedPrefs.getString('userEmail');
 
     if (id == null || name == null || email == null) {
       return null;
